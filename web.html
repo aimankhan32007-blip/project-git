@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Beauty | Beauty Products</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff9f8;
+    color: #333;
+}
+
+header {
+    background: #f8dfe3;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #b44e70;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(120deg, #f9dce3, #fff0e9);
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #a83d62;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    background: #b44e70;
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.container {
+    padding: 50px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #a83d62;
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    padding: 10px 20px;
+    border: 1px solid #d68aa0;
+    background: white;
+    color: #a83d62;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #b44e70;
+    color: white;
+}
+
+.search {
+    display: block;
+    width: min(100%, 400px);
+    margin: 0 auto 35px;
+    padding: 13px;
+    border: 1px solid #e3b4c1;
+    border-radius: 25px;
+    outline: none;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000010;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #f8e9eb;
+}
+
+.details {
+    padding: 18px;
+}
+
+.details h3 {
+    color: #a83d62;
+    margin-bottom: 9px;
+}
+
+.details p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #b44e70;
+    font-weight: bold;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.rating {
+    color: #e7a52c;
+    margin-bottom: 12px;
+}
+
+.details button {
+    background: #b44e70;
+    color: white;
+    border: none;
+    padding: 11px;
+    width: 100%;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.details button:hover {
+    background: #913451;
+}
+
+.cart {
+    text-align: center;
+    margin: 35px auto;
+    font-size: 19px;
+    color: #a83d62;
+    font-weight: bold;
+}
+
+footer {
+    background: #f8dfe3;
+    padding: 30px;
+    text-align: center;
+    color: #754052;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✿ Glow Beauty</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Discover Your Natural Glow</h1>
+    <p>Explore premium skincare and beauty products for every day.</p>
+    <button onclick="document.getElementById('products').scrollIntoView()">
+        Shop Now
+    </button>
+</section>
+
+<section class="container" id="products">
+
+    <h2 class="section-title">Our Beauty Collection</h2>
+
+    <input
+        class="search"
+        type="text"
+        id="search"
+        placeholder="Search beauty products..."
+        oninput="filterProducts()"
+    >
+
+    <div class="filters">
+        <button class="active" onclick="setCategory('All',this)">All</button>
+        <button onclick="setCategory('Skincare',this)">Skincare</button>
+        <button onclick="setCategory('Makeup',this)">Makeup</button>
+        <button onclick="setCategory('Haircare',this)">Haircare</button>
+        <button onclick="setCategory('Fragrance',this)">Fragrance</button>
+    </div>
+
+    <div class="products" id="productList"></div>
+
+    <div class="cart">
+        🛒 Cart Items: <span id="cartCount">0</span>
+    </div>
+</section>
+
+<section class="container" id="about">
+    <h2 class="section-title">About Glow Beauty</h2>
+    <p style="text-align:center;line-height:1.8">
+        Glow Beauty brings you a curated collection of skincare,
+        makeup, haircare and fragrance products.
+        Discover products that make you feel confident and beautiful.
+    </p>
+</section>
+
+<footer id="contact">
+    <h3>Glow Beauty</h3>
+    <p>Beauty begins with you!</p>
+    <p>Email: hello@glowbeauty.com</p>
+    <p>© 2026 Glow Beauty. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products = [
+{
+ name:"Vitamin C Face Serum",
+ category:"Skincare",
+ price:599,
+ rating:4.8,
+ description:"Brightening serum for glowing and healthy skin.",
+ image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
+},
+{
+ name:"Hydrating Face Cream",
+ category:"Skincare",
+ price:449,
+ rating:4.6,
+ description:"Deep moisturizing cream for soft skin.",
+ image:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=500"
+},
+{
+ name:"Matte Lipstick",
+ category:"Makeup",
+ price:399,
+ rating:4.7,
+ description:"Smooth matte lipstick with rich color.",
+ image:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"
+},
+{
+ name:"Foundation",
+ category:"Makeup",
+ price:699,
+ rating:4.5,
+ description:"Lightweight foundation with natural coverage.",
+ image:"https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?w=500"
+},
+{
+ name:"Hair Repair Shampoo",
+ category:"Haircare",
+ price:349,
+ rating:4.4,
+ description:"Gentle shampoo for clean and healthy hair.",
+ image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
+},
+{
+ name:"Luxury Perfume",
+ category:"Fragrance",
+ price:999,
+ rating:4.9,
+ description:"A refreshing fragrance for everyday elegance.",
+ image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"
+}
+];
+
+let selectedCategory = "All";
+let cartCount = 0;
+
+function displayProducts(list) {
+    const productList = document.getElementById("productList");
+
+    productList.innerHTML = "";
+
+    if (list.length === 0) {
+        productList.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    list.forEach((product, index) => {
+        productList.innerHTML += `
+        <div class="card">
+            <img src="${product.image}" alt="${product.name}"
+                 onerror="this.src='https://placehold.co/500x400/f8e9eb/b44e70?text=Beauty+Product'">
+            <div class="details">
+                <h3>${product.name}</h3>
+                <p>${product.description}</p>
+                <div class="rating">★ ${product.rating} / 5</div>
+                <div class="price">₹${product.price}</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>`;
+    });
+}
+
+function setCategory(category, button) {
+    selectedCategory = category;
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    filterProducts();
+}
+
+function filterProducts() {
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = products.filter(product => {
+        const matchesCategory =
+            selectedCategory === "All" ||
+            product.category === selectedCategory;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    displayProducts(filtered);
+}
+
+function addToCart() {
+    cartCount++;
+    document.getElementById("cartCount").innerText = cartCount;
+    alert("Product added to cart!");
+}
+
+displayProducts(products);
+</script>
+
+</body>
+</html>
